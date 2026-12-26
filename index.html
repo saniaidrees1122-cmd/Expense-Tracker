@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker | My Finance</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2 class="logo">FinTrack<span>.</span></h2>
+
+            <p class="menu-title">MENU</p>
+
+            
+<nav>
+    <a href="#dashboard" class="active">▦ Dashboard</a>
+    <a href="#transactions">↔ Transactions</a>
+    <a href="#analytics">▥ Analytics</a>
+    <a href="#monthlyReports">▤ Monthly Reports</a>
+    <a href="#budgetPlanner">💰 Budget Planner</a>
+</nav>
+
+
+            <div class="sidebar-bottom">
+                <p>PERSONAL FINANCE</p>
+                <h3>Manage your money smartly.</h3>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="welcome">WELCOME BACK!</p>
+                    <h1>My Dashboard</h1>
+                </div>
+                
+<div class="header-actions">
+    <button id="themeToggle" class="theme-btn">
+        🌙 Dark Mode
+    </button>
+    <div class="profile">👤 My Account</div>
+</div>
+
+            </header>
+
+            <section id="dashboard">
+                <div class="section-heading">
+                    <div>
+                        <h2>Financial Overview</h2>
+                        <p>Here's what's happening with your money.</p>
+                    </div>
+                    <span class="date-label" id="currentDate"></span>
+                </div>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card balance-card">
+                        <p>Total Balance</p>
+                        <h2 id="totalBalance">Rs. 0.00</h2>
+                        <span>Available balance</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Total Income</p>
+                        <h2 id="totalIncome">Rs. 0.00</h2>
+                        <span class="income-text">↑ Money received</span>
+                    </div>
+
+                    <div class="summary-card">
+                        <p>Total Expenses</p>
+                        <h2 id="totalExpense">Rs. 0.00</h2>
+                        <span class="expense-text">↓ Money spent</span>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="content-grid">
+
+                <div class="panel" id="transactions">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Add Transaction</h2>
+                            <p>Record your income or expenses.</p>
+                        </div>
+                    </div>
+
+                    <form id="transactionForm">
+
+                        <label>Transaction Type</label>
+                        <select id="type" required>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+
+                        <label>Transaction Title</label>
+                        <input type="text" id="title"
+                            placeholder="e.g. Monthly Salary" required>
+
+                        <label>Amount (PKR)</label>
+                        <input type="number" id="amount"
+                            placeholder="Enter amount" min="0.01"
+                            step="0.01" required>
+
+                        <label>Category</label>
+                        <select id="category" required>
+                            <option value="Salary">Salary</option>
+                            <option value="Food">Food</option>
+                            <option value="Shopping">Shopping</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Bills">Bills</option>
+                            <option value="Education">Education</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        <label>Date</label>
+                        <input type="date" id="date" required>
+
+                        <button type="submit" class="add-btn">
+                            + Add Transaction
+                        </button>
+
+                    </form>
+                </div>
+
+                <div class="panel" id="analytics">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Expense Analytics</h2>
+                            <p>Income vs expenses overview.</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                </div>
+
+            </section>
+
+            <section class="panel history-panel">
+                <div class="panel-heading">
+                    <div>
+
+<section class="panel monthly-panel" id="monthlyReports">
+    <div class="panel-heading">
+        <h2>Monthly Reports</h2>
+        <p>View your income and expenses by month.</p>
+    </div>
+
+    <div class="report-controls">
+        <label for="reportMonth">Select Month:</label>
+        <input type="month" id="reportMonth">
+    </div>
+
+    <div class="report-grid">
+        <div class="report-card">
+            <p>Monthly Income</p>
+            <h2 id="monthlyIncome">Rs. 0.00</h2>
+        </div>
+
+        <div class="report-card">
+            <p>Monthly Expenses</p>
+            <h2 id="monthlyExpense">Rs. 0.00</h2>
+        </div>
+
+        <div class="report-card">
+            <p>Monthly Savings</p>
+            <h2 id="monthlySavings">Rs. 0.00</h2>
+        </div>
+    </div>
+</section>
+
+<section class="panel budget-panel" id="budgetPlanner">
+    <div class="panel-heading">
+        <h2>Monthly Budget Planner</h2>
+        <p>Set your spending limit and track your budget.</p>
+    </div>
+
+    <div class="budget-input">
+        <label for="budgetAmount">Monthly Budget (PKR)</label>
+        <input
+            type="number"
+            id="budgetAmount"
+            min="1"
+            step="0.01"
+            placeholder="Enter monthly budget"
+        >
+        <button type="button" id="saveBudget" class="add-btn">
+            Save Budget
+        </button>
+    </div>
+
+    <div class="budget-details">
+        <div>
+            <p>Budget Limit</p>
+            <h3 id="budgetLimit">Rs. 0.00</h3>
+        </div>
+
+        <div>
+            <p>Spent</p>
+            <h3 id="budgetSpent">Rs. 0.00</h3>
+        </div>
+
+        <div>
+            <p>Remaining</p>
+            <h3 id="budgetRemaining">Rs. 0.00</h3>
+        </div>
+    </div>
+
+    <div class="budget-progress">
+        <div id="budgetProgressBar"></div>
+    </div>
+
+    <p id="budgetMessage">Set your monthly budget to get started.</p>
+</section>
+
+
+                        <h2>Recent Transactions</h2>
+                        <p>Your latest financial activities.</p>
+
+<button type="button" class="export-btn" id="exportCSV">
+    ↓ Export to CSV
+</button>
+
+                    </div>
+                </div>
+
+<div class="filter-controls">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search transactions..."
+    >
+
+    <select id="filterCategory">
+        <option value="all">All Categories</option>
+        <option value="Salary">Salary</option>
+        <option value="Food">Food</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Transport">Transport</option>
+        <option value="Bills">Bills</option>
+        <option value="Education">Education</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <select id="filterType">
+        <option value="all">All Types</option>
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+    </select>
+</div>
+
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionList">
+                            <tr>
+                                <td colspan="5" class="empty-state">
+                                    No transactions yet. Add your first transaction!
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <footer>
+                © 2026 FinTrack. Personal Finance Dashboard.
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
